@@ -12,7 +12,7 @@
 
 | モジュール | export | 中身 |
 |---|---|---|
-| `theme` | `pwa-kit/theme`: 型・`MODES`・`LIGHT_THEMES`・`DARK_THEMES`・`DEFAULT_THEME_PREFS`・`DARK_QUERY`・`themeKey(app)`・`resolveTheme`・`loadThemePrefs(app, storage)`・`saveThemePrefs(app, storage, prefs)`・`themeBootScript(app)`。`pwa-kit/use-theme`: `useTheme(app, storage)`・`ThemeState` | 表示とテーマの選択・保存・`data-theme` の付け替え・`<meta name="theme-color">`。描画の前に `data-theme` を付ける `index.html` の小さなスクリプトも、同じ規則で `pwa-kit` が出す。`themeBootScript(app)` をアプリのビルドで `<head>` に差し込む |
+| `theme` | `pwa-kit/theme`: 型・`MODES`・`LIGHT_THEMES`・`DARK_THEMES`・`DEFAULT_THEME_PREFS`・`DARK_QUERY`・`themeKey(app)`・`resolveTheme`・`loadThemePrefs(app, storage)`・`saveThemePrefs(app, storage, prefs)`・`themeBootScript(app)`。`pwa-kit/use-theme`: `useTheme(app, storage)`・`ThemeState`・`themeColor(style)` | 表示とテーマの選択・保存・`data-theme` の付け替え・`<meta name="theme-color">`。描画の前に `data-theme` を付ける `index.html` の小さなスクリプトも、同じ規則で `pwa-kit` が出す。`themeBootScript(app)` をアプリのビルドで `<head>` に差し込む |
 | `update-check` / `version` | `pwa-kit/version`: `VERSION_PATH`・`buildIdOf`・`hasNewVersion`。`pwa-kit/update-check`: `Notify`・`useUpdateCheck(buildId, notify)` | 新しい版の配信を見つけて、トーストで再読み込みを勧める（3 章）。`Notify` は `ui/toast-state` の `Notify` と同じ形の型で、`ui` の部品に依存しないようにここで定義している |
 | `register-sw` / `sw-message` | `pwa-kit/register-sw`: `registerServiceWorker(url?)`・`listenNavigate(isAppPath, handler)`。`pwa-kit/sw-message`: `navigatePath(data, isAppPath)` | Service Worker の登録と、画面との知らせ |
 | `sw` | `pwa-kit/sw`: `ClientLike`・`ClientsLike`・`openOrFocus(clients, path)`・`notificationPath(data, isAppPath)` | Service Worker の共通の部分（通知のタップで開く `openOrFocus`・`notificationPath`）。Push を受けたら必ず通知を出すのはアプリの push の処理で守る |
@@ -37,7 +37,7 @@
 ### `ui` と二重に持っているもの
 
 - `theme` のテーマの ID の一覧は、`ui` の `tokens.css` のテーマと同じものを持つ。
-- `use-theme` は `<meta name="theme-color">` に、`ui` のトークン `--bg` の値を読んで入れる。
+- `use-theme` は `<meta name="theme-color">` に、`ui` のトークン `--background` の値を読んで入れる。無ければ（`ui` v0.7.0 以前を使うアプリ）`--bg` を読む。
 
 `ui` のトークンやテーマの名前を変えるときは、ここも合わせて直す。
 

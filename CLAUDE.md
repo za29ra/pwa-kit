@@ -12,6 +12,6 @@
 
 - `DESIGN.md` が仕様。モジュールを足す・変えるときは、同じ PR で `DESIGN.md` も直す。
 - localStorage のキーと保存する値、`themeBootScript` の出力は、アプリの保存した値と `index.html` に埋めたスクリプトに効く。変えるのは破壊的な変更（README の「版」）。
-- `theme` のテーマの ID と `use-theme` が読む `--bg` は `ui` のトークンと二重に持っている。`ui` の側が変わったら合わせる（DESIGN.md 1 章）。
+- `theme` のテーマの ID と `use-theme` が読む `--background`（無ければ `--bg`）は `ui` のトークンと二重に持っている。`ui` の側が変わったら合わせる（DESIGN.md 1 章）。
 - 依存は増やさない。実行時に読むのは `preact` だけ。`devDependencies` の `ui` は互換のテスト（`test/compat.test.ts`）だけが読む。`ui` v1.0.0 で移す前のモジュールが消える前に、テストごと外す。
 - 確かめるのは `pnpm test`・`pnpm typecheck`・`pnpm build && test -z "$(git status --porcelain dist)"`（`dist/` はコミットする）。
