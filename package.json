@@ -22,7 +22,8 @@
     "./use-theme": { "types": "./dist/use-theme.d.ts", "default": "./dist/use-theme.js" },
     "./dialog-layout": { "types": "./dist/dialog-layout.d.ts", "default": "./dist/dialog-layout.js" },
     "./pull": { "types": "./dist/pull.d.ts", "default": "./dist/pull.js" },
-    "./settings-text": { "types": "./dist/settings-text.d.ts", "default": "./dist/settings-text.js" }
+    "./settings-text": { "types": "./dist/settings-text.d.ts", "default": "./dist/settings-text.js" },
+    "./storage": { "types": "./dist/storage.d.ts", "default": "./dist/storage.js" }
   },
   "scripts": {
     "test": "node --test \"test/**/*.test.ts\"",
@@ -31,8 +32,7 @@
   },
   "dependencies": {},
   "peerDependencies": {
-    "preact": ">=11",
-    "ui": "github:za29ra/ui#v0.6.0"
+    "preact": ">=11"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

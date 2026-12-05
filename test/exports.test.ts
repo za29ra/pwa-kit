@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { exports: Record<string, string | { types: string; default: string }> };
 
 /** 出すモジュール（DESIGN.md 1 章） */
-const MODULES = ["pwa", "register-sw", "sw-message", "sw", "push", "use-push", "badge", "auth", "version", "update-check", "theme", "use-theme", "dialog-layout", "pull", "settings-text"];
+const MODULES = ["pwa", "register-sw", "sw-message", "sw", "push", "use-push", "badge", "auth", "version", "update-check", "theme", "use-theme", "dialog-layout", "pull", "settings-text", "storage"];
 
 for (const name of MODULES) {
   test(`pwa-kit/${name} を exports に出し、dist に .js と .d.ts がある`, () => {

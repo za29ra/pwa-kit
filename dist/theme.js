@@ -1,4 +1,4 @@
-import { appKey } from "ui/storage";
+import { appKey } from "./storage.js";
 export const MODES = [
     { id: "auto", name: "自動" },
     { id: "light", name: "ライト" },

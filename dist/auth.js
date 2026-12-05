@@ -2,7 +2,7 @@
  * ログインの期限切れ。API の代わりにログイン画面への転送（`redirect: "manual"` では opaqueredirect）か HTML が返る。
  * 呼ぶ側は転送をたどらない（`redirect: "manual"`）で取る。たどるとログイン画面の HTML を API の応答として受けてしまう
  */
-import { appKey } from "ui/storage";
+import { appKey } from "./storage.js";
 /** 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外 */
 export function authExpired(res) {
     const isJson = (res.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json");

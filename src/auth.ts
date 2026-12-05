@@ -2,7 +2,7 @@
  * ログインの期限切れ。API の代わりにログイン画面への転送（`redirect: "manual"` では opaqueredirect）か HTML が返る。
  * 呼ぶ側は転送をたどらない（`redirect: "manual"`）で取る。たどるとログイン画面の HTML を API の応答として受けてしまう
  */
-import { appKey, type StorageLike } from "ui/storage";
+import { appKey, type StorageLike } from "./storage.ts";
 
 /** fetch の応答のうち、ログイン切れの判定に使う部分 */
 export interface ResponseHead {

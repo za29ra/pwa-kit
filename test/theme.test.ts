@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { StorageLike } from "ui/storage";
+import type { StorageLike } from "../src/storage.ts";
 import { DARK_THEMES, DEFAULT_THEME_PREFS, LIGHT_THEMES, MODES, loadThemePrefs, resolveTheme, saveThemePrefs, themeBootScript, themeKey } from "../src/theme.ts";
 
 const THEME_KEY = themeKey("demo");

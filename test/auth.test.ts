@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { authExpired, reloadOnce, RELOAD_INTERVAL_MS } from "../src/auth.ts";
-import type { StorageLike } from "ui/storage";
+import type { StorageLike } from "../src/storage.ts";
 
 function memory(): StorageLike & { data: Map<string, string> } {
   const data = new Map<string, string>();

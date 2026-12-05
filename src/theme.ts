@@ -2,8 +2,8 @@
  * テーマの設定（表示モードと、ライト・ダークそれぞれで使うテーマ）と、今使うテーマの決め方。
  * 設定は端末ごとに localStorage に覚える。アプリの index.html（`themeBootScript` を差し込む）も同じ規則で決める（テストで確かめる）
  */
-import type { StorageLike } from "ui/storage";
-import { appKey } from "ui/storage";
+import type { StorageLike } from "./storage.ts";
+import { appKey } from "./storage.ts";
 
 export type Mode = "auto" | "light" | "dark";
 export type LightTheme = "default-light" | "latte";

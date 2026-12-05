@@ -1,4 +1,4 @@
-import type { StorageLike } from "ui/storage";
+import type { StorageLike } from "./storage.ts";
 import { type ResolvedTheme, type ThemePrefs } from "./theme.ts";
 export interface ThemeState {
     prefs: ThemePrefs;

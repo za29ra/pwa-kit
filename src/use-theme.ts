@@ -4,7 +4,7 @@
  * theme-color（Safari の上下の帯の色）は、そのテーマの --bg を読んで合わせる
  */
 import { useEffect, useState } from "preact/hooks";
-import type { StorageLike } from "ui/storage";
+import type { StorageLike } from "./storage.ts";
 import { DARK_QUERY, loadThemePrefs, resolveTheme, saveThemePrefs, type ResolvedTheme, type ThemePrefs } from "./theme.ts";
 
 export interface ThemeState {

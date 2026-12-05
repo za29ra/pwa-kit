@@ -1,6 +1,6 @@
 # DESIGN.md
 
-個人用の PWA 群（Preact + Vite）で共有する、見た目を持たない PWA の処理の決まり。見た目（トークン・部品）は `ui` に置き、`pwa-kit` はその上に PWA の処理を持つ。依存の向きは `pwa-kit` → `ui` の一方向で、`ui` は `pwa-kit` を知らない。
+個人用の PWA 群（Preact + Vite）で共有する、見た目を持たない PWA の処理の決まり。見た目（トークン・部品）は `ui` に置く。`ui` は PWA を知らない。今の `pwa-kit` は実行時に `ui` を読まない（`ui` の部品を使うものを足すときは、依存の向きを `pwa-kit` → `ui` の一方向にする）。
 
 ここにあるモジュールは `ui` v0.6.0 から移した（`ui` にも非推奨として v1.0.0 まで残る）。localStorage のキーと、`index.html` に埋めるスクリプトは `ui` と同じにしてあり、アプリは入り口（`ui/<名前>` → `pwa-kit/<名前>`）を替えるだけで乗り換えられる。
 
@@ -22,13 +22,14 @@
 | `pull` | `pwa-kit/pull`: 判定の関数と定数（`PULL_TRIGGER`・`pullDistance`・`pullReady`・`pullAxis`・`isScrollContainer`・`refreshDone` など） | 下へ引く操作の判定。部品の PullRefresh は、まだ `ui`（`ui/pull-refresh`）にある |
 | `dialog-layout` | `pwa-kit/dialog-layout`: `SHEET_MAX_PX`・`usesDialog`・`isDialogLayout`・`watchDialogLayout` | 2 章の判定 |
 | `settings-text` | `pwa-kit/settings-text`: `PushIconName`・`PushTextOptions`・`PUSH_STATES`・`pushStateText(status, { appName, onDetail })` | 通知の状態の見出し・説明・アイコンの名前（3 章。`ui` の `NotifySettings` が使う） |
+| `storage` | `pwa-kit/storage`: `StorageLike`・`appKey(app, key)` | 端末に覚えるキーの決まり（下）と `StorageLike`。読み書きは各モジュール（`theme`・`auth`）が行う |
 | `pwa` | `pwa-kit/pwa`: `isStandalone()`・`isIos()` | ホーム画面から開いているか・iOS か |
 
-端末に覚えるキーの決まり（`<アプリ名>.<キー>`。アプリ名は英小文字・数字・`-`）と `StorageLike` は `ui/storage` にあり、`theme`・`use-theme`・`auth` はそこから読む。
+端末ごとの設定は `localStorage` に `<アプリ名>.<キー>` で持つ。アプリ名は英小文字・数字・`-` だけにする（ほかのアプリのキーと混ざらず、`themeBootScript` がインラインのスクリプトに埋めても `</script>` で抜けられないように）。storage は関数（`() => StorageLike`）で受ける（`localStorage` を読むだけで例外になるブラウザがあるため）。
 
 アプリが渡すもの（アプリごとに違うので `pwa-kit` は持たない）:
 
-- アプリ名（`theme`・`use-theme`・`auth` のキー）
+- アプリ名（`theme`・`use-theme`・`auth`・`storage` のキー）
 - パスの検査 `isAppPath`（`listenNavigate`・`navigatePath`・`notificationPath`。アプリの画面のパスだけを通す）
 - ビルドの ID（`useUpdateCheck`）
 - API の呼び出し（`usePush` の `PushApi`）
