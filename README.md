@@ -19,6 +19,7 @@
 - `v<major>.<minor>.<patch>`。export を変える・消すのは major。足すのは minor。
 - push したタグは動かさず、付け直さない。直すときは次の patch を出す。lockfile にはタグが指すコミットの tarball の URL と integrity が入るので、タグを動かすと、新しく入れた人と食い違う。
 - v0.1.0: `ui` v0.6.0 から、見た目を持たない PWA の処理（DESIGN.md 1 章の 16 個）を移した。localStorage のキーと保存する値、`themeBootScript` の出力は `ui` と同じ。`ui` と挙動が違うのは、`authExpired` が本文の無い応答（204・205・304）をログイン切れにしないことだけ。
+- v0.1.1: `use-theme` は theme-color に `ui` v0.8.0 のトークン `--background` を読む。無ければ v0.7.0 以前の `--bg` を読むので、`ui` を上げていないアプリもそのまま動く。
 
 ## pnpm の `minimumReleaseAge`
 
