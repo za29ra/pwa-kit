@@ -10,7 +10,7 @@
 - **npm のレジストリにある `pwa-kit` は別の人のパッケージで、このリポジトリとは関係ない。** 名前がぶつかるので、`pnpm add pwa-kit` のように版の指定だけで入れない。必ず上の git の指定で入れる（`ui` も同じ）。
 - **タグには、ビルドした `dist/`（`.js` と `.d.ts`）をコミットする。** Node は `node_modules` の中の `.ts` の型を除去しない（`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`）ので、アプリの `node --test` が読めない。pnpm は依存の build スクリプトを既定で走らせないので、`prepare` には頼らない。CI は、コミットした `dist/` が `src/` から作ったものと同じかを確かめる。
 - `package.json` の `exports` で、モジュールを `pwa-kit/<名前>` として出す（一覧は DESIGN.md 1 章）。モジュールを足したら、ここにも足す。
-- `package.json` の `files` に `dist` と `DESIGN.md` を入れる（pnpm は git の依存を pack してから入れるので、`files` が無いと `.gitignore` に入れたものが落ちる）。
+- `package.json` の `files` に `dist` と `DESIGN.md` を入れる（pnpm は git の依存を pack してから入れる。`files` で、配るものを `dist`・`DESIGN.md` と `package.json`・README・LICENSE に絞り、`src`・`test` などを入れない）。
 - `preact` は `peerDependencies`（`>=11`）にしている（`dependencies` にすると Preact が 2 つ読まれ、フックが壊れる）。フック（`pwa-kit/use-theme`・`pwa-kit/use-push` など）が `preact/hooks` を読むので、アプリは自分の依存に `preact` を入れておく。
 - 実行時の依存は `preact` だけ。`devDependencies` の `ui`（v0.6.0）は、移す前の場所と出力を比べるテスト（`test/compat.test.ts`）だけが読む。
 

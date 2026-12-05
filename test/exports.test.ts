@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { exports: Record<string, string | { types: string; default: string }> };
 
@@ -23,4 +23,13 @@ test("exports にはこのモジュールだけを出す", () => {
 test("pwa-kit/sw は DOM と Preact を読まない（Service Worker の iife に入るため）", () => {
   const src = readFileSync(new URL("../src/sw.ts", import.meta.url), "utf8") + readFileSync(new URL("../src/badge.ts", import.meta.url), "utf8");
   assert.doesNotMatch(src, /from "preact|document\.|window\./);
+});
+
+test("src と dist は ui を読まない（実行時の依存は preact だけ）", () => {
+  for (const dir of ["src", "dist"]) {
+    for (const file of readdirSync(new URL(`../${dir}/`, import.meta.url))) {
+      const text = readFileSync(new URL(`../${dir}/${file}`, import.meta.url), "utf8");
+      assert.doesNotMatch(text, /from "ui[/"]/, `${dir}/${file}`);
+    }
+  }
 });

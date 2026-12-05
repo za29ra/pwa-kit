@@ -44,8 +44,10 @@ test("appKey は ui と同じキーを作り、不正なアプリ名では同じ
 });
 
 test("themeKey と themeBootScript は ui と一字一句同じ", () => {
-  assert.equal(theme.themeKey("demo"), uiTheme.themeKey("demo"));
-  assert.equal(theme.themeBootScript("demo"), uiTheme.themeBootScript("demo"));
+  for (const app of ["demo", "my-app2"]) {
+    assert.equal(theme.themeKey(app), uiTheme.themeKey(app));
+    assert.equal(theme.themeBootScript(app), uiTheme.themeBootScript(app));
+  }
 });
 
 test("saveThemePrefs が書くキーと値は ui と同じ", () => {
@@ -61,13 +63,22 @@ test("saveThemePrefs が書くキーと値は ui と同じ", () => {
 test("同じ保存値から、loadThemePrefs は ui と同じ設定を読む", () => {
   const saved = [
     JSON.stringify({ mode: "light", light: "latte", dark: "frappe" }),
+    JSON.stringify({ dark: "mocha" }),
     JSON.stringify({ mode: "nope", light: "unknown" }),
+    "null",
+    "[]",
     "not json",
   ];
   for (const raw of saved) {
     const init = { "demo.theme": raw };
     assert.deepEqual(theme.loadThemePrefs("demo", () => recording(init).s), uiTheme.loadThemePrefs("demo", () => recording(init).s), raw);
   }
+  // 何も保存していない・storage が投げる
+  assert.deepEqual(theme.loadThemePrefs("demo", () => recording().s), uiTheme.loadThemePrefs("demo", () => recording().s));
+  const throwing = (): storage.StorageLike => {
+    throw new Error("SecurityError");
+  };
+  assert.deepEqual(theme.loadThemePrefs("demo", throwing), uiTheme.loadThemePrefs("demo", throwing));
 });
 
 test("reloadOnce が書くキーと値は ui と同じ（demo.reloadedAt）", () => {
