@@ -1,0 +1,46 @@
+{
+  "name": "pwa-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared PWA helpers (service worker, push, theme, update check) for Preact apps",
+  "license": "MIT",
+  "packageManager": "pnpm@12.14.0",
+  "files": ["dist", "DESIGN.md"],
+  "exports": {
+    "./pwa": { "types": "./dist/pwa.d.ts", "default": "./dist/pwa.js" },
+    "./register-sw": { "types": "./dist/register-sw.d.ts", "default": "./dist/register-sw.js" },
+    "./sw-message": { "types": "./dist/sw-message.d.ts", "default": "./dist/sw-message.js" },
+    "./sw": { "types": "./dist/sw.d.ts", "default": "./dist/sw.js" },
+    "./push": { "types": "./dist/push.d.ts", "default": "./dist/push.js" },
+    "./use-push": { "types": "./dist/use-push.d.ts", "default": "./dist/use-push.js" },
+    "./badge": { "types": "./dist/badge.d.ts", "default": "./dist/badge.js" },
+    "./auth": { "types": "./dist/auth.d.ts", "default": "./dist/auth.js" },
+    "./version": { "types": "./dist/version.d.ts", "default": "./dist/version.js" },
+    "./update-check": { "types": "./dist/update-check.d.ts", "default": "./dist/update-check.js" },
+    "./theme": { "types": "./dist/theme.d.ts", "default": "./dist/theme.js" },
+    "./use-theme": { "types": "./dist/use-theme.d.ts", "default": "./dist/use-theme.js" },
+    "./dialog-layout": { "types": "./dist/dialog-layout.d.ts", "default": "./dist/dialog-layout.js" },
+    "./pull": { "types": "./dist/pull.d.ts", "default": "./dist/pull.js" },
+    "./settings-text": { "types": "./dist/settings-text.d.ts", "default": "./dist/settings-text.js" }
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "preact": ">=11",
+    "ui": "github:za29ra/ui#v0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "preact": "11.2.0",
+    "typescript": "7.0.2",
+    "ui": "github:za29ra/ui#v0.6.0"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}
