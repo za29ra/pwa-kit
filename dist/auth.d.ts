@@ -11,7 +11,10 @@ export interface ResponseHead {
         get(name: string): string | null;
     };
 }
-/** 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外 */
+/**
+ * 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外。
+ * ただし本文の無い応答（204・205・304）は、ログイン画面の HTML が返ったのではないので、ログイン切れにしない
+ */
 export declare function authExpired(res: ResponseHead): boolean;
 /** ログインの期限切れで読み込み直す間隔の下限 */
 export declare const RELOAD_INTERVAL_MS = 60000;

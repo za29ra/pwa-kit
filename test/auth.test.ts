@@ -49,3 +49,13 @@ test("ログイン切れは、転送（opaqueredirect）・401・5xx でない H
   assert.equal(authExpired(head("basic", 404, "application/json")), false);
   assert.equal(authExpired(head("basic", 502, "text/html")), false);
 });
+
+test("本文の無い応答（204・205・304）はログイン切れにしない（ログイン画面の HTML も API の JSON も返っていない）", () => {
+  for (const status of [204, 205, 304]) {
+    assert.equal(authExpired(head("basic", status, null)), false, String(status));
+    assert.equal(authExpired(head("basic", status, "text/html")), false, `${status} text/html`);
+  }
+  // 本文の無い応答でも、転送と 401 はログイン切れ
+  assert.equal(authExpired(head("opaqueredirect", 0, null)), true);
+  assert.equal(authExpired(head("basic", 401, null)), true);
+});

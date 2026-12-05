@@ -11,10 +11,18 @@ export interface ResponseHead {
   headers: { get(name: string): string | null };
 }
 
-/** 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外 */
+/** 本文を持たない応答の status（中身を見ずに成功として扱う） */
+const NO_BODY_STATUSES = new Set([204, 205, 304]);
+
+/**
+ * 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外。
+ * ただし本文の無い応答（204・205・304）は、ログイン画面の HTML が返ったのではないので、ログイン切れにしない
+ */
 export function authExpired(res: ResponseHead): boolean {
+  if (res.type === "opaqueredirect" || res.status === 401) return true;
+  if (NO_BODY_STATUSES.has(res.status)) return false;
   const isJson = (res.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json");
-  return res.type === "opaqueredirect" || res.status === 401 || (!isJson && res.status < 500);
+  return !isJson && res.status < 500;
 }
 
 /** ログインの期限切れで読み込み直す間隔の下限 */

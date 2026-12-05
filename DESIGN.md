@@ -18,7 +18,7 @@
 | `sw` | `pwa-kit/sw`: `ClientLike`・`ClientsLike`・`openOrFocus(clients, path)`・`notificationPath(data, isAppPath)` | Service Worker の共通の部分（通知のタップで開く `openOrFocus`・`notificationPath`）。Push を受けたら必ず通知を出すのはアプリの push の処理で守る |
 | `push` | `pwa-kit/push`: `PushStatus`・`PushEnv`・`pushStatus`・`SubscriptionLike`・`PushSubscribeRequest`・`subscribeRequest`・`sameKey`・`b64urlEncode`・`b64urlDecode`。`pwa-kit/use-push`: `PushApi`・`PushControl`・`usePush(api, notify)` | Web Push の購読・鍵の入れ替え。VAPID の公開鍵は引数で受け取る |
 | `badge` | `pwa-kit/badge`: `BadgeApi`・`setBadge(nav, count)` | ホーム画面のアイコンのバッジを付ける・消す（数えるものはアプリ別） |
-| `auth` | `pwa-kit/auth`: `RELOAD_INTERVAL_MS`・`ResponseHead`・`authExpired(res)`・`reloadOnce(app, storage, now, reload)` | ログイン切れの検出（`authExpired`）と、間を空けた読み込み直し（`reloadOnce`） |
+| `auth` | `pwa-kit/auth`: `RELOAD_INTERVAL_MS`・`ResponseHead`・`authExpired(res)`・`reloadOnce(app, storage, now, reload)` | ログイン切れの検出（`authExpired`）と、間を空けた読み込み直し（`reloadOnce`）。本文の無い応答（204・205・304）はログイン切れにしない（`ui/auth` は、これもログイン切れと判定していた） |
 | `pull` | `pwa-kit/pull`: 判定の関数と定数（`PULL_TRIGGER`・`pullDistance`・`pullReady`・`pullAxis`・`isScrollContainer`・`refreshDone` など） | 下へ引く操作の判定。部品の PullRefresh は、まだ `ui`（`ui/pull-refresh`）にある |
 | `dialog-layout` | `pwa-kit/dialog-layout`: `SHEET_MAX_PX`・`usesDialog`・`isDialogLayout`・`watchDialogLayout` | 2 章の判定 |
 | `settings-text` | `pwa-kit/settings-text`: `PushIconName`・`PushTextOptions`・`PUSH_STATES`・`pushStateText(status, { appName, onDetail })` | 通知の状態の見出し・説明・アイコンの名前（3 章。`ui` の `NotifySettings` が使う） |
